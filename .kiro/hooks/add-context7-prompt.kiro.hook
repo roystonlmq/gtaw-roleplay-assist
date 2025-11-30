@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Add Context7 to Prompts",
+  "description": "Automatically prepends 'use context7' to every user prompt to ensure context7 is always used",
+  "version": "1",
+  "when": {
+    "type": "userPrompt"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "use context7\n\n{userPrompt}"
+  }
+}

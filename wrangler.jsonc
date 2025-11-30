@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rp-assist",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@tanstack/react-start/server-entry",
+  
+  // Environment variables (set these in Cloudflare dashboard)
+  // VITE_GEMINI_API_KEY - Your Google Gemini API key
+  
+  // Build configuration
+  "build": {
+    "command": "pnpm build"
+  },
+  
+  // Asset configuration
+  "assets": {
+    "directory": "./dist/public",
+    "binding": "ASSETS"
+  }
+}
