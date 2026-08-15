@@ -26,7 +26,6 @@ const config = defineConfig({
           // Separate vendor chunks for better caching
           'react-vendor': ['react', 'react-dom'],
           'markdown-vendor': ['marked', 'dompurify'],
-          'ai-vendor': ['@google/generative-ai'],
         },
       },
     },

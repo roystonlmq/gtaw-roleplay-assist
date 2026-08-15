@@ -134,11 +134,8 @@ export function logError(error: unknown, context?: string): void {
 	if (errorInfo.type === ErrorType.API_KEY) {
 		console.info(
 			'\n⚠️ API Key Configuration Required\n\n' +
-				'To use RP Assist, you need to configure your Google Gemini API key:\n\n' +
-				'1. Get your API key from: https://makersuite.google.com/app/apikey\n' +
-				'2. Create a .env file in the project root (copy from .env.example)\n' +
-				'3. Add your API key: VITE_GEMINI_API_KEY=your_api_key_here\n' +
-				'4. Restart the development server\n',
+				'The server-side GEMINI_API_KEY secret is missing or invalid.\n' +
+				'Configure it in the server environment; never expose it through a VITE_ variable.\n',
 		)
 	}
 }

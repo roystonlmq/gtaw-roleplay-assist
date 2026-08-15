@@ -5,8 +5,8 @@
   "compatibility_flags": ["nodejs_compat"],
   "main": "@tanstack/react-start/server-entry",
   
-  // Environment variables (set these in Cloudflare dashboard)
-  // VITE_GEMINI_API_KEY - Your Google Gemini API key
+  // Secret (set with `wrangler secret put GEMINI_API_KEY`)
+  // GEMINI_API_KEY is read by the server function and never sent to the browser.
   
   // Build configuration
   "build": {

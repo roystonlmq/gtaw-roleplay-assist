@@ -1,9 +1,10 @@
 // Tests for AgentPipelineService
-import { describe, it, expect, vi, beforeEach } from "vitest";
+
 import * as fc from "fast-check";
-import { AgentPipelineService } from "./AgentPipelineService";
-import { LLMService } from "./LLMService";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { CharacterProfile, ContextFiles } from "@/types";
+import { AgentPipelineService } from "./AgentPipelineService";
+import type { LLMService } from "./LLMService";
 
 describe("AgentPipelineService - Property-Based Tests", () => {
 	let service: AgentPipelineService;
@@ -18,8 +19,8 @@ describe("AgentPipelineService - Property-Based Tests", () => {
 	});
 
 	// Feature: rp-assist-app, Property 5: Agent pipeline execution order
-	it("Property 5: Agent pipeline execution order - executes Research → Planning → Implementation", () => {
-		fc.assert(
+	it("Property 5: Agent pipeline execution order - executes Research → Planning → Implementation", async () => {
+		await fc.assert(
 			fc.asyncProperty(
 				fc.record({
 					query: fc
@@ -79,8 +80,8 @@ describe("AgentPipelineService - Property-Based Tests", () => {
 	});
 
 	// Feature: rp-assist-app, Property 6: Agent pipeline data flow
-	it("Property 6: Agent pipeline data flow - passes query and character context to each agent", () => {
-		fc.assert(
+	it("Property 6: Agent pipeline data flow - passes query and character context to each agent", async () => {
+		await fc.assert(
 			fc.asyncProperty(
 				fc.record({
 					query: fc
@@ -133,8 +134,8 @@ describe("AgentPipelineService - Property-Based Tests", () => {
 	});
 
 	// Feature: rp-assist-app, Property 12: Planning Agent receives character background
-	it("Property 12: Planning Agent receives character background", () => {
-		fc.assert(
+	it("Property 12: Planning Agent receives character background", async () => {
+		await fc.assert(
 			fc.asyncProperty(
 				fc.record({
 					query: fc
